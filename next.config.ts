@@ -1,10 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
   images: {
-    remotePatterns: [new URL("http://localhost:3001/products/images/**")],
+    remotePatterns: [new URL(`${process.env.IMAGE_URL}/**`)],
     dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
   },
 };

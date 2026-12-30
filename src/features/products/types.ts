@@ -7,7 +7,7 @@ export type Product = {
   description: string;
   priceCents: number;
   userId: number;
-  imageKey: string | null;
+  imageUrl: string | null;
   sold: boolean;
 };
 

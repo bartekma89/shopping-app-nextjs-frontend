@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { Product as ProductType } from "@/features/products/types";
-import { env } from "@/lib/env";
 import { formatMoney } from "@/lib/helpers";
 
 interface ProductProps {
@@ -17,9 +16,9 @@ interface ProductProps {
 
 export const Product = ({ product }: ProductProps) => (
   <Card>
-    {product.imageKey && (
+    {product.imageUrl && (
       <Image
-        src={`${env.API_URL}/products/images/${product.imageKey}`}
+        src={product.imageUrl}
         alt={product.name}
         width={500}
         height={500}

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Checkout } from "@/features/checkout/components/checkout";
 import { getProduct } from "@/features/products/queries";
-import { env } from "@/lib/env";
 import { formatMoney } from "@/lib/helpers";
 
 export default async function ProductPage({
@@ -33,9 +32,9 @@ export default async function ProductPage({
       </Link>
 
       <div className="mt-6 grid gap-8 md:grid-cols-2">
-        {product.imageKey ? (
+        {product.imageUrl ? (
           <Image
-            src={`${env.API_URL}/products/images/${product.imageKey}`}
+            src={product.imageUrl}
             alt={product.name}
             width={500}
             height={500}
